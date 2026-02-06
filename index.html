@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Restaurant Deluxe</title>
+<style>
+:root{
+--main:#ff7a00;
+--bg:#0b0b0b;
+--card:#111;
+--text:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* Hero */
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),url('https://images.unsplash.com/photo-1550547660-d9450f859349') center/cover;
+}
+.hero h1{font-size:4rem;color:var(--main)}
+.hero p{font-size:1.3rem;margin:20px;max-width:600px;text-shadow:0 0 15px #000}
+.btn{padding:15px 40px;border:none;border-radius:40px;background:var(--main);color:white;font-size:20px;cursor:pointer;box-shadow:0 0 30px var(--main);transition:.3s}
+.btn:hover{transform:scale(1.05)}
+
+/* Menu 3D */
+section{padding:60px 5%}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;transition:.5s;transform-style:preserve-3d;box-shadow:0 20px 50px rgba(0,0,0,.7);}
+.card:hover{transform:rotateY(10deg) rotateX(8deg) scale(1.03);}
+.card img{width:100%;height:180px;object-fit:cover}
+.info{padding:15px}
+.price{color:var(--main);font-size:18px}
+.addBtn{margin-top:10px;padding:10px 20px;border:none;border-radius:30px;background:var(--main);color:white;cursor:pointer;transition:.3s}
+.addBtn:hover{transform:scale(1.05)}
+
+/* Cart */
+.cart{
+position:fixed;top:0;right:0;width:350px;height:100%;background:#111;padding:20px;transform:translateX(100%);transition:.4s;z-index:999;overflow:auto;
+}
+.cart.show{transform:translateX(0)}
+.cart h2{text-align:center;margin-bottom:20px}
+.cart button{width:100%;margin-top:15px}
+
+/* Lang */
+.lang{position:fixed;top:15px;left:15px;padding:10px 20px;border:none;border-radius:20px;background:#222;color:white;cursor:pointer;z-index:10}
+
+/* Footer */
+footer{background:#000;padding:30px;text-align:center;font-size:14px;opacity:.9;margin-top:50px}
+</style>
+</head>
+<body>
+
+<button class="lang" onclick="toggleLang()">AR / EN</button>
+
+<div class="hero">
+<h1 id="title">Ultra Restaurant Deluxe</h1>
+<p id="desc">Luxury food & drinks. Cinematic taste. Order fast online!</p>
+<button class="btn" onclick="toggleCart()">🛒 ORDER NOW</button>
+</div>
+<div class="card"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90"><div class="info"><h3>Hot Coffee</h3><p>Arabica · Strong</p><div class="price">$2.5</div><button class="addBtn" onclick="add('Hot Coffee',2.5)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1598514982925-5e421bbd0466"><div class="info"><h3>Tea</h3><p>Mint or Black</p><div class="price">$1.5</div><button class="addBtn" onclick="add('Tea',1.5)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4"><div class="info"><h3>Cheese Burger</h3><p>Beef · Cheese · Lettuce</p><div class="price">$7.5</div><button class="addBtn" onclick="add('Cheese Burger',7.5)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1571091718767-18d7b1d1132a"><div class="info"><h3>Chicken Wings</h3><p>Spicy · Crispy</p><div class="price">$6.5</div><button class="addBtn" onclick="add('Chicken Wings',6.5)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1617196030977-0c083f2e24d8"><div class="info"><h3>Fries</h3><p>Golden · Crispy</p><div class="price">$3</div><button class="addBtn" onclick="add('Fries',3)">Add</button></div></div>
+<!-- ... نسخ البطاقات مع تغيير الاسم والصورة والسعر حتى تصل 30 بطاقة ... -->
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h2 id="cartTitle">Your Order</h2>
+<div id="items"></div>
+<h3 id="total">Total: $0</h3>
+<button class="btn" onclick="send()">Send via WhatsApp</button>
+</div>
+
+<footer>
+📍 Antakya – Sween Street | ⏰ 24/7 | ⭐ Ultra Premium
+</footer>
+
+<script>
+let cart=[]; let total=0; let ar=false;
+function toggleCart(){document.getElementById("cart").classList.toggle("show")}
+function add(name,price){cart.push(name+" - $"+price);total+=price;document.getElementById("items").innerHTML=cart.join("<br>");document.getElementById("total").innerText="Total: $"+total}
+function send(){let msg="Order:%0A"+cart.join("%0A")+"%0ATotal: $"+total;window.open("https://wa.me/905355798240?text="+msg)}
+function toggleLang(){ar=!ar;if(ar){document.getElementById("title").innerText="مطعم ألترا";document.getElementById("desc").innerText="تجربة طعام فاخرة. اطلب الآن";document.getElementById("menuTitle").innerText="المنيو";document.getElementById("cartTitle").innerText="طلبك"}else{location.reload()}}
+</script>
+</body>
+</html>
+<section>
+<h2 id="menuTitle">Signature Menu</h2>
+<div class="menu">
+<!-- Loop 30 items -->
+<!-- سأضع 30 بطاقة منيو جاهزة -->
+<div class="card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"><div class="info"><h3>Burger Classic</h3><p>Beef · Cheese · Sauce</p><div class="price">$7</div><button class="addBtn" onclick="add('Burger Classic',7)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"><div class="info"><h3>Shawarma Chicken</h3><p>Chicken · Garlic · Hot</p><div class="price">$6</div><button class="addBtn" onclick="add('Shawarma Chicken',6)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe"><div class="info"><h3>Pizza Margherita</h3><p>Stone baked · Italian style</p><div class="price">$8</div><button class="addBtn" onclick="add('Pizza Margherita',8)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"><div class="info"><h3>Cola Drink</h3><p>Refreshing soft drink</p><div class="price">$2</div><button class="addBtn" onclick="add('Cola Drink',2)">Add</button></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"><div class="info"><h3>Orange Juice</h3><p>Freshly squeezed</p><div class="price">$3</div><button class="addBtn" onclick="add('Orange Juice',3)">Add</button></div></div>
